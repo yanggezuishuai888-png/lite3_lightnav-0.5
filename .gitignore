@@ -1,0 +1,44 @@
+# Machine-local credentials, editor and Python working files
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.token
+*.local
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+# Local datasets, recording outputs and release builds
+/backups/
+/dist/
+/build/
+/install/
+/log/
+results/
+diagnostics/
+frames*/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.mcap
+*.bag
+*.db3
+*.csv
+*.jsonl
+*.log
+*.tmp
+*.zip
+*.tar.gz
+# Replay jobs may use custom output directories.
+/lightnav-full/*/
+vln-*.json
+job.json
+config.json
+*.html

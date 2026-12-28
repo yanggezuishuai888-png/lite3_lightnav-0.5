@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="526" viewBox="0 0 1200 526">
+<title>Lite3 · 纯跟踪选点示例</title>
+<desc>三个合成场景使用相同的速度反馈，蓝绿色为预测路径，橙色为跟踪点。机身正前方朝上。</desc>
+<rect width="1200" height="526" fill="#f2f6f7" rx="18"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#16334b">
+<text x="34" y="48" font-size="26" font-weight="bold">同样的速度，跟踪哪个点？</text>
+<text x="1166" y="46" font-size="18" text-anchor="end">合成航点　/　速度反馈 0.30 m/s　/　机身前方 ↑</text>
+<g transform="translate(24 74)">
+<rect width="376" height="391" rx="12" fill="white"/>
+<text x="22" y="38" font-size="21" font-weight="bold">直行</text>
+<text x="354" y="38" font-size="19" text-anchor="end" fill="#b34913">前瞻 0.45 m</text>
+<path d="M20 82h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 156h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 230h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 304h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M188 60V323" stroke="#abc0cc" stroke-dasharray="4 4"/>
+<polyline points="188,304 188.0,281.8 188.0,259.6 188.0,237.4 188.0,215.2 188.0,193.0 188.0,170.8 188.0,148.6 188.0,126.4 188.0,104.2 188.0,82.0" stroke="#008074" fill="none" stroke-width="3"/>
+<circle cx="188.0" cy="281.8" r="4" fill="#008074"/>
+<circle cx="188.0" cy="259.6" r="4" fill="#008074"/>
+<circle cx="188.0" cy="237.4" r="4" fill="#008074"/>
+<circle cx="188.0" cy="215.2" r="4" fill="#008074"/>
+<circle cx="188.0" cy="193.0" r="4" fill="#008074"/>
+<circle cx="188.0" cy="170.8" r="4" fill="#008074"/>
+<circle cx="188.0" cy="148.6" r="4" fill="#008074"/>
+<circle cx="188.0" cy="126.4" r="4" fill="#008074"/>
+<circle cx="188.0" cy="104.2" r="4" fill="#008074"/>
+<circle cx="188.0" cy="82.0" r="4" fill="#008074"/>
+<circle cx="188.0" cy="237.4" r="9" fill="#e56320" stroke="white" stroke-width="2"/>
+<path d="M188 291l-12 27 12-5 12 5Z" fill="#16334b"/>
+<text x="188" y="366" text-anchor="middle" font-size="19">0.300 m/s　　+0.000 rad/s</text></g>
+<g transform="translate(412 74)">
+<rect width="376" height="391" rx="12" fill="white"/>
+<text x="22" y="38" font-size="21" font-weight="bold">末端缓慢右转</text>
+<text x="354" y="38" font-size="19" text-anchor="end" fill="#b34913">前瞻 1.40 m</text>
+<path d="M20 82h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 156h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 230h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 304h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M188 60V323" stroke="#abc0cc" stroke-dasharray="4 4"/>
+<polyline points="188,304 188.0,281.8 188.0,259.6 188.0,237.4 188.36,215.2 189.45,193.0 191.26,170.8 193.8,148.6 197.06,126.4 201.05,104.2 205.76,82.0" stroke="#008074" fill="none" stroke-width="3"/>
+<circle cx="188.0" cy="281.8" r="4" fill="#008074"/>
+<circle cx="188.0" cy="259.6" r="4" fill="#008074"/>
+<circle cx="188.0" cy="237.4" r="4" fill="#008074"/>
+<circle cx="188.36" cy="215.2" r="4" fill="#008074"/>
+<circle cx="189.45" cy="193.0" r="4" fill="#008074"/>
+<circle cx="191.26" cy="170.8" r="4" fill="#008074"/>
+<circle cx="193.8" cy="148.6" r="4" fill="#008074"/>
+<circle cx="197.06" cy="126.4" r="4" fill="#008074"/>
+<circle cx="201.05" cy="104.2" r="4" fill="#008074"/>
+<circle cx="205.76" cy="82.0" r="4" fill="#008074"/>
+<circle cx="202.51" cy="97.31" r="9" fill="#e56320" stroke="white" stroke-width="2"/>
+<path d="M188 291l-12 27 12-5 12 5Z" fill="#16334b"/>
+<text x="188" y="366" text-anchor="middle" font-size="19">0.288 m/s　　-0.029 rad/s</text></g>
+<g transform="translate(800 74)">
+<rect width="376" height="391" rx="12" fill="white"/>
+<text x="22" y="38" font-size="21" font-weight="bold">急弯向左</text>
+<text x="354" y="38" font-size="19" text-anchor="end" fill="#b34913">前瞻 0.45 m</text>
+<path d="M20 82h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 156h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 230h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M20 304h336" stroke="#d9e4e9" stroke-dasharray="5 5"/>
+<path d="M188 60V323" stroke="#abc0cc" stroke-dasharray="4 4"/>
+<polyline points="188,304 186.45,284.32 181.84,265.13 174.29,246.89 163.97,230.06 151.15,215.05 136.14,202.23 119.31,191.91 101.07,184.36 81.88,179.75 62.2,178.2" stroke="#008074" fill="none" stroke-width="3"/>
+<circle cx="186.45" cy="284.32" r="4" fill="#008074"/>
+<circle cx="181.84" cy="265.13" r="4" fill="#008074"/>
+<circle cx="174.29" cy="246.89" r="4" fill="#008074"/>
+<circle cx="163.97" cy="230.06" r="4" fill="#008074"/>
+<circle cx="151.15" cy="215.05" r="4" fill="#008074"/>
+<circle cx="136.14" cy="202.23" r="4" fill="#008074"/>
+<circle cx="119.31" cy="191.91" r="4" fill="#008074"/>
+<circle cx="101.07" cy="184.36" r="4" fill="#008074"/>
+<circle cx="81.88" cy="179.75" r="4" fill="#008074"/>
+<circle cx="62.2" cy="178.2" r="4" fill="#008074"/>
+<circle cx="169.99" cy="239.88" r="9" fill="#e56320" stroke="white" stroke-width="2"/>
+<path d="M188 291l-12 27 12-5 12 5Z" fill="#16334b"/>
+<text x="188" y="366" text-anchor="middle" font-size="19">0.184 m/s　　+0.221 rad/s</text></g>
+<circle cx="42" cy="496" r="5" fill="#008074"/>
+<circle cx="162" cy="496" r="7" fill="#e56320"/>
+<g font-size="18"><text x="56" y="503">航点</text><text x="178" y="503">跟踪点</text>
+<text x="1166" y="503" text-anchor="end">横线间隔 0.5 m　/　下方为目标线速度和角速度　/　左正右负</text></g></g></svg>
