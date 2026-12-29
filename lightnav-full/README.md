@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | MCAP 中的一段走廊或连续 JPEG | [lightnav_test.py](lightnav_test.py) | 选择片段，默认最多请求 10 帧，模型建议停车后结束 |
 | 整个 MCAP | [lightnav_full.py](lightnav_full.py) | 按时间导帧，分段推理，可断点续跑 |
-| 保存的 `vln-*.json` | [check_tracking.py](../lite3-live/check_tracking.py) | 直接复算前瞻距离、曲率和目标速度，不调用云端 |
+| 保存的 `vln-*.json` | [check_tracking.py](../lite3-live/scripts/check_tracking.py) | 直接复算前瞻距离、曲率和目标速度，不调用云端 |
 
 以下命令在 `~/lightnav/lightnav-full` 下执行。每次导帧或新任务都使用新的输出目录。**只有 replay 会上传画面和消耗 API 额度**，按提示输入密钥。所有测试均不向底盘发送速度。
 
@@ -70,8 +70,8 @@ python3 lightnav_full.py replay frames-run --out results/run --resume
 在同一批预测上改变假设速度，检查控制器何时延长前瞻、何时按曲率限速。将 `results/run` 换为短片、整包或其他已有预测目录，CSV 文件需使用新名字。
 
 ```bash
-python3 ../lite3-live/check_tracking.py --predictions results/run --speed 0.30 --csv results/fast.csv
-python3 ../lite3-live/check_tracking.py --predictions results/run --speed 0.10 --csv results/slow.csv
+python3 ../lite3-live/scripts/check_tracking.py --predictions results/run --speed 0.30 --csv results/fast.csv
+python3 ../lite3-live/scripts/check_tracking.py --predictions results/run --speed 0.10 --csv results/slow.csv
 ```
 
 | CSV 字段 | 含义 |

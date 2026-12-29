@@ -16,10 +16,10 @@ from rclpy.time import Time
 from sensor_msgs.msg import Image
 from nav_msgs.msg import Odometry
 
-from review_stop import render
-from cloud_stream import Frame, CloudStream, CloudReady
-from geometry import tracking_decision
-from lite3_live import Lite3Live, FrameSampler, DEFAULT_INSTRUCTION
+from scripts.review_stop import render
+from lite3_lightnav.cloud_stream import Frame, CloudStream, CloudReady
+from lite3_lightnav.geometry import tracking_decision
+from lite3_lightnav.lite3_live import Lite3Live, FrameSampler, DEFAULT_INSTRUCTION
 
 STRAIGHT = tuple((i / 10, 0., 0.) for i in range(1, 11))
 STATIC = ((0., 0., 0.),) * 10

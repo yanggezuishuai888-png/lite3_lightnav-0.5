@@ -25,7 +25,7 @@ MCAP 录制画面 ─┘                               └─ 回放 → 保存�
 
 走廊直行时，模型一次可预测约 1.5 m 的路线。旧控制器从约 0.43 m 处选点，遇到前半段直行、末端才右转的轨迹，跟踪点仍在正前方，算出的角速度接近零。
 
-[纯跟踪控制器](lite3-live/geometry.py) 根据实测速度和弯道形状选择跟踪点。**前瞻距离**是机身到跟踪点的距离，和机器狗一秒内实际走过的距离是两个量。
+[纯跟踪控制器](lite3-live/lite3_lightnav/geometry.py) 根据实测速度和弯道形状选择跟踪点。**前瞻距离**是机身到跟踪点的距离，和机器狗一秒内实际走过的距离是两个量。
 
 | 路况 | 处理方式 | 目的 |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ MCAP 录制画面 ─┘                               └─ 回放 → 保存�
 
 用拍照时的位姿将预测航点固定到里程计坐标系，再用当前位姿计算剩余距离。拍照时目标在前方 50 cm，等待响应期间前进了 10 cm，控制器只需跟踪剩余的 40 cm。
 
-[实时节点](lite3-live/lite3_live.py) 将图像采样、云端请求和 20 Hz 速度控制分开。相机、里程计和链路仍有效时，新预测暂时迟到可继续跟踪上一条有效路径。对已经执行的 1 秒轨迹，从拍摄起最迟 750 ms 开始减速，1 秒内降至零速，最迟 1.5 秒解除授权。等待期内新轨迹及时到达可恢复跟踪。
+[实时节点](lite3-live/lite3_lightnav/lite3_live.py) 将图像采样、云端请求和 20 Hz 速度控制分开。相机、里程计和链路仍有效时，新预测暂时迟到可继续跟踪上一条有效路径。对已经执行的 1 秒轨迹，从拍摄起最迟 750 ms 开始减速，1 秒内降至零速，最迟 1.5 秒解除授权。等待期内新轨迹及时到达可恢复跟踪。
 
 ### ④ 区分模型停车、图像断流和轨迹过期
 
@@ -79,7 +79,7 @@ cd ~/lightnav/lite3-live
 
 ```bash
 cd ~/lightnav
-python3 lite3-live/check_tracking.py --predictions lightnav-full/results/run --speed 0.30
+python3 lite3-live/scripts/check_tracking.py --predictions lightnav-full/results/run --speed 0.30
 ```
 
 用同一批 3377 帧历史预测复算，假设机身速度为 0.30 m/s 时有 188 帧加长前瞻，0.10 m/s 时为 0 帧。该结果说明速度对选点的影响，无法据此计算实机转弯成功率。
@@ -90,10 +90,14 @@ python3 lite3-live/check_tracking.py --predictions lightnav-full/results/run --s
 
 ```text
 lightnav/
-├── lite3-live/       真机节点、控制器、RViz、录包和停车回看
-│   └── docs/         环境、接口、轨迹跟踪和延时诊断
+├── lite3-live/       真机部署
+│   ├── lite3_lightnav/   ROS 2 节点、云端推理、轨迹跟踪和停车记录
+│   ├── scripts/          启动、录包、轨迹复算和停车回看
+│   ├── tests/            自动化测试
+│   ├── config/           RViz 配置
+│   └── docs/             环境、接口、跟踪算法和延时诊断
 ├── lightnav-full/    整包与短片测试、分段推理和断点续跑
 └── lightnav_core/    两条流程共用的 API 会话、图像编码和响应校验
 ```
 
-保留三个目录的相对位置。控制器参数见 [geometry.py](lite3-live/geometry.py)，实机速度上限、授权与时效检查见 [lite3_live.py](lite3-live/lite3_live.py)。
+保留三个目录的相对位置。控制器参数见 [geometry.py](lite3-live/lite3_lightnav/geometry.py)，实机速度上限、授权与时效检查见 [lite3_live.py](lite3-live/lite3_lightnav/lite3_live.py)。

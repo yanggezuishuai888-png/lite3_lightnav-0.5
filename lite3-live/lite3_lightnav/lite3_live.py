@@ -7,7 +7,9 @@ from getpass import getpass
 import json
 from math import atan2, cos, hypot, isfinite, sin
 import os
+from pathlib import Path as FilePath
 import signal
+import sys
 import time
 
 import rclpy
@@ -23,9 +25,14 @@ from std_msgs.msg import Bool, String
 from std_srvs.srv import SetBool, Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
 
-from cloud_stream import CloudStream, Frame, Prediction
-from geometry import TurnGate, braking_velocity, ramp_velocity, to_odom, tracking_decision
-from stop_trace import AFTER, StopTrace, decision_fields, prediction_ref
+# Support direct invocation from any working directory as well as python -m.
+LIVE_DIR = FilePath(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(LIVE_DIR))
+
+from lite3_lightnav.cloud_stream import CloudStream, Frame, Prediction
+from lite3_lightnav.geometry import TurnGate, braking_velocity, ramp_velocity, to_odom, tracking_decision
+from lite3_lightnav.stop_trace import AFTER, StopTrace, decision_fields, prediction_ref
 
 IMAGE_TOPIC = "/lite3/camera/infra1/image_rect_raw"
 TELEOP_TOPIC = "/lightnav/cmd_vel_teleop"
@@ -894,7 +901,7 @@ class Lite3Live(Node):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image-topic", default=IMAGE_TOPIC)
-    parser.add_argument("--trace-dir", default=os.path.join(os.path.dirname(os.path.realpath(__file__)), "diagnostics"),
+    parser.add_argument("--trace-dir", default=str(LIVE_DIR / "diagnostics"),
                         help="各次试跑独立的诊断记录根目录")
     parser.add_argument("--post-stop-seconds", type=float, default=AFTER,
                         help="模型停车后额外只读推理的时间，0 到 3 秒，0 关闭额外云端请求")

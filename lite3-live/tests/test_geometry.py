@@ -1,7 +1,7 @@
 """Offline regression cases for the base_link tracker, independent of ROS."""
 from math import cos, sin, hypot, radians, pi
 import unittest
-from geometry import (tracking_decision, to_odom, TurnGate, ramp_velocity, braking_velocity)
+from lite3_lightnav.geometry import (tracking_decision, to_odom, TurnGate, ramp_velocity, braking_velocity)
 
 BASE = (0., 0., 0.)
 LINE = tuple((.15*i, 0., 0.) for i in range(1, 11))
@@ -26,7 +26,7 @@ class RecordedPredictionTests(unittest.TestCase):
         import json
         from pathlib import Path
         from tempfile import TemporaryDirectory
-        from check_tracking import inspect_predictions
+        from scripts.check_tracking import inspect_predictions
 
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -49,7 +49,7 @@ class RecordedPredictionTests(unittest.TestCase):
     def test_invalid_frame_does_not_leave_partial_report(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
-        from check_tracking import inspect_predictions
+        from scripts.check_tracking import inspect_predictions
 
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)

@@ -20,7 +20,7 @@
 
 ## 控制过程
 
-核心代码见 [geometry.py](../geometry.py) 中的 `tracking_decision`、`_circle_target`、`_pursuit` 和 `TurnGate`。例如半径 0.5 m 的弯道，角速度限制 0.30 rad/s 时，线速度最多 0.15 m/s 才能沿该半径行走。
+核心代码见 [geometry.py](../lite3_lightnav/geometry.py) 中的 `tracking_decision`、`_circle_target`、`_pursuit` 和 `TurnGate`。例如半径 0.5 m 的弯道，角速度限制 0.30 rad/s 时，线速度最多 0.15 m/s 才能沿该半径行走。
 
 现有启动命令和控制权规则不变。跟踪器在 PC 端每 50 ms 计算一次，继续使用拍摄时的机身位姿将轨迹对齐到里程计系，再按最新机身位姿求当前目标。保留 `leg` 和 `ekf` 两种来源。以下是调试初值，实际加减速度、转弯净空和低速步态仍需现场验证。
 
@@ -48,4 +48,4 @@
 
 [录包结果复算](../../lightnav-full/README.md#offline)直接读取已保存的预测，调用真机的 `tracking_decision`。在录包转弯附近，对照 CSV 中的 `lookahead_m`、`target_y_m`、`curvature_per_m` 与 `target_w_radps`。目标在机身左侧时横向位置为正，向右为负。
 
-在工程根目录执行 `python3 -B -m unittest discover -s lite3-live -p test_geometry.py` 可检查缓弯选点、曲率限速、原地转向与轨迹过期减速。该命令无需 ROS 或机器人。
+在工程根目录执行 `./lite3-live/scripts/run_tests.sh --geometry` 可检查缓弯选点、曲率限速、原地转向与轨迹过期减速。该命令无需 ROS 或机器人。

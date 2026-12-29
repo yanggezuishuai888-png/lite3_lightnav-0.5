@@ -92,7 +92,7 @@ if __name__ == '__main__':
     parser.add_argument('folder', nargs='?', type=Path, help='stop-001 等目录，默认选最近一次停车')
     parser.add_argument('--open', action='store_true', help='用默认浏览器打开报告')
     args = parser.parse_args()
-    root = Path(__file__).resolve().parent/'diagnostics'
+    root = Path(__file__).resolve().parents[1] / 'diagnostics'
     folder = args.folder
     if folder is None:
         last = max(root.glob('*/stop-*/window.jsonl'), key=lambda f:f.stat().st_mtime_ns, default=None)

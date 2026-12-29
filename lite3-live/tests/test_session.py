@@ -5,7 +5,7 @@ import time
 import unittest
 from unittest.mock import Mock, patch
 
-from cloud_stream import CloudStream, Frame
+from lite3_lightnav.cloud_stream import CloudStream, Frame
 
 CONFIG = {"max_pixels_per_frame": 384*288, "video_fps": 10,
           "session_modes": {"vln": ["explicit"]}}
@@ -24,7 +24,7 @@ def response(status, data=None, session=None):
 class SessionTests(unittest.TestCase):
     def setUp(self):
         self.http = Mock()
-        factory = patch("cloud_stream.HTTPSConnection", return_value=self.http)
+        factory = patch("lite3_lightnav.cloud_stream.HTTPSConnection", return_value=self.http)
         factory.start()
         self.addCleanup(factory.stop)
         self.stream = CloudStream("test-key", "walk")

@@ -3,13 +3,17 @@ import argparse
 from collections import Counter
 import csv
 import json
+import sys
 from math import isfinite
 from pathlib import Path
 from contextlib import contextmanager
 from tempfile import TemporaryDirectory
 
-from cloud_client import validate_prediction
-from geometry import tracking_decision
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lite3_lightnav.cloud_client import validate_prediction
+from lite3_lightnav.geometry import tracking_decision
 
 # Match the live trial limits. Each prediction starts at its own capture pose.
 ORIGIN = (0.0, 0.0, 0.0)

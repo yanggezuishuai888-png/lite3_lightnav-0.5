@@ -26,7 +26,7 @@
 | 相邻对齐间隔、交接时上一轨迹年龄 | 前后两次对齐相隔多久，以及新结果到达时上一条轨迹距拍照已有多久。后者接近 750 ms 时，结合解除授权事件排查。观察模式也会统计 |
 | 首次速度 | 本条轨迹首次发布速度时记录等控制、检查及计算、发布耗时和拍照到 PC 发布速度的总耗时。狗端执行时间需单独测量 |
 
-轨迹年龄从拍照算起。对覆盖 1 s 的有效轨迹，已开始执行时，最迟 750 ms 进入减速，约 1 s 降至零速，最多再等 0.5 s。到期仍无新轨迹就解除授权。较短预测会提前到期。传感器断流、状态失效和模型明确停车可提前终止跟踪。详见 [Plan 与授权检查](../lite3_live.py)。
+轨迹年龄从拍照算起。对覆盖 1 s 的有效轨迹，已开始执行时，最迟 750 ms 进入减速，约 1 s 降至零速，最多再等 0.5 s。到期仍无新轨迹就解除授权。较短预测会提前到期。传感器断流、状态失效和模型明确停车可提前终止跟踪。详见 [Plan 与授权检查](../lite3_lightnav/lite3_live.py)。
 
 ## 2. 录制延时排查数据
 
@@ -34,7 +34,7 @@ PC 网关启动后，先在单独的终端录制，再启动 LightNav。复现�
 
 ```bash
 cd ~/lightnav/lite3-live
-./record_latency.sh
+./scripts/record_latency.sh
 ```
 
 录包包含左红外图像、两路里程计、TF、速度、网关状态和 `/lightnav/timing`。时间诊断为 JSON 字符串。用 `image_stamp_ns` 关联收图 `image`、提交 `submitted`、对齐 `aligned` 和首次发速度 `first_command`。还会记录迟到、云端异常、模型停车和解除授权事件。`pc_received_ns` 为 PC 收图时刻，`receive_to_http_ms` 为收图到首发请求，`http_ms` 为 HTTP 往返，`wake_ms` 为推理完成到 ROS 开始处理，`previous_age_ms` 为交接时上一轨迹年龄。
@@ -43,16 +43,16 @@ cd ~/lightnav/lite3-live
 
 ## 3. 自动记录停车现场与回看
 
-启动时终端打印本次目录，默认在脚本同级的 `diagnostics/` 下。观测、预演和实机均自动记录。无需启动 rosbag 即可看模型输入和决策。若需要原始高频传感器流，仍按第 2 节录包。
+启动时终端打印本次目录，默认在 `lite3-live/diagnostics/` 下。观测、预演和实机均自动记录。无需启动 rosbag 即可看模型输入和决策。若需要原始高频传感器流，仍按第 2 节录包。
 
 发生停车后让程序继续运行至少 3 秒，等在途请求结束后再按一次 Ctrl+C。用下列命令生成并打开最近一次停车的本地报告。
 
 ```bash
 cd ~/lightnav/lite3-live
-python3 review_stop.py --open
+python3 scripts/review_stop.py --open
 ```
 
-也可用 `python3 review_stop.py diagnostics/某次运行目录/stop-001 --open` 指定一次停车。省略 `--open` 只生成 HTML。报告中上方是关联预测的输入图与停车时 PC 最新收到的图像。每条轨迹的原点均为该帧拍摄时的机身，不能直接拼接成全局路径。点开明细查看每个航点和控制周期。
+也可用 `python3 scripts/review_stop.py diagnostics/某次运行目录/stop-001 --open` 指定一次停车。省略 `--open` 只生成 HTML。报告中上方是关联预测的输入图与停车时 PC 最新收到的图像。每条轨迹的原点均为该帧拍摄时的机身，不能直接拼接成全局路径。点开明细查看每个航点和控制周期。
 
 | 文件 | 用途 |
 |---|---|

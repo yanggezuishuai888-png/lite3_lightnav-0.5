@@ -8,7 +8,7 @@ from uuid import uuid4
 import cv2
 import numpy as np
 
-from cloud_client import (HOST, LightNavAPI, encode_frame, finite_number,
+from .cloud_client import (HOST, LightNavAPI, encode_frame, finite_number,
                           require_vln_session, validate_prediction)
 
 

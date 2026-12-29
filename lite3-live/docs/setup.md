@@ -24,11 +24,7 @@ source /opt/ros/jazzy/setup.bash
 /usr/bin/python3 -c 'import cv2, numpy, yaml, rclpy, rosbag2_py, tf2_ros'
 cd ~/lightnav
 python3 -B -m unittest discover -s lightnav-full
-(
-  unset CYCLONEDDS_URI ROS_DISCOVERY_SERVER ROS_LOCALHOST_ONLY RMW_IMPLEMENTATION
-  export ROS_DOMAIN_ID=149 ROS_AUTOMATIC_DISCOVERY_RANGE=OFF
-  python3 -B -m unittest discover -s lite3-live
-)
+./lite3-live/scripts/run_tests.sh
 ```
 
 若 Python 环境中找不到 `rclpy`，检查 `which python3` 是否指向系统解释器，重新打开未激活 Conda 的终端。RViz、CycloneDDS 和键盘遥控按需安装。
@@ -45,13 +41,13 @@ sudo apt install ros-jazzy-rviz2 ros-jazzy-rmw-cyclonedds-cpp ros-jazzy-teleop-t
 | Lite3 | PC 侧 ROS 接口约定 | 狗端相机驱动、传感器 Sender、速度 Receiver、底盘控制和停机措施 |
 | 云端 | 请求构造、采样、重试和结果校验 | 亮源 API 服务、账号和推理额度 |
 
-当前环境在 PC 使用 `~/ros2_ws`，Jazzy、Domain 74、CycloneDDS。狗端使用 `~/workspace/lite3_ws`，Foxy、Domain 0，跨机通信走 UDP 网关。Domain 不同由网关衔接。命令 `run_lite3.sh` 和 `record_latency.sh` 会加载 `${LITE3_ROS_WS:-$HOME/ros2_ws}/scripts/pc_ros_env.bash`。使用同款工作空间但路径不同时可设置 `LITE3_ROS_WS`。
+当前环境在 PC 使用 `~/ros2_ws`，Jazzy、Domain 74、CycloneDDS。狗端使用 `~/workspace/lite3_ws`，Foxy、Domain 0，跨机通信走 UDP 网关。Domain 不同由网关衔接。命令 `scripts/run_lite3.sh` 和 `scripts/record_latency.sh` 会加载 `${LITE3_ROS_WS:-$HOME/ros2_ws}/scripts/pc_ros_env.bash`。使用同款工作空间但路径不同时可设置 `LITE3_ROS_WS`。
 
 已有自建 ROS 图像源、尚未安装该网关的读者，可在自己的 ROS 环境直接运行下列观测命令。先确认话题类型为 `sensor_msgs/msg/Image`，编码支持 `mono8`、`rgb8` 或 `bgr8`。没有对应里程计时，只能查看本体轨迹。实际话题名请按现场修改。
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-python3 lite3-live/lite3_live.py --image-topic /camera/image_raw \
+python3 lite3-live/lite3_lightnav/lite3_live.py --image-topic /camera/image_raw \
   --instruction 'Walk straight down the hallway.' --post-stop-seconds 0
 ```
 

@@ -9,8 +9,8 @@
 | [client.py](client.py) | 请求、响应计时、显式会话、JPEG 校验和 Base64、航点检查 |
 | [lightnav_test.py](../lightnav-full/lightnav_test.py) | 短片导出、串行回放和 CSV |
 | [lightnav_full.py](../lightnav-full/lightnav_full.py) | 全包时间采样、分段和续跑 |
-| [cloud_stream.py](../lite3-live/cloud_stream.py) | 实时压缩、在途请求、历史图像及截止时间 |
-| [cloud_client.py](../lite3-live/cloud_client.py) | 为实时模块保留原来的导入入口 |
+| [cloud_stream.py](../lite3-live/lite3_lightnav/cloud_stream.py) | 实时压缩、在途请求、历史图像及截止时间 |
+| [cloud_client.py](../lite3-live/lite3_lightnav/cloud_client.py) | 为实时模块保留原来的导入入口 |
 
 ## 一轮预测
 
